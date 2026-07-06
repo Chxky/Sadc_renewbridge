@@ -31,7 +31,7 @@ dependencies:
   cached_network_image: ^3.3.1
   shimmer: ^3.0.0
   lottie: ^3.0.0
-  fl_chart: ^0.66.0
+  fl_chart: ^1.2.0
   intl_phone_number_input: any
   pinput: ^3.0.1
   flutter_svg: ^2.0.9
