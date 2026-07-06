@@ -1,0 +1,147 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // =============================================
+    // Helper Functions
+    // =============================================
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isAuthenticated()
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+
+    function isFieldOfficer() {
+      return isAuthenticated()
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role in ['field_officer', 'admin'];
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    // =============================================
+    // Ring 1: Users Collection
+    // =============================================
+    match /users/{userId} {
+      // Users can read their own doc; admins can read all
+      allow read: if isAuthenticated() && (request.auth.uid == userId || isAdmin());
+      // Users can create their own doc on first login
+      allow create: if isAuthenticated() && request.auth.uid == userId;
+      // Users can update their own doc (but not role); admins can update any
+      allow update: if isAuthenticated() && (
+        (request.auth.uid == userId && request.resource.data.role == resource.data.role)
+        || isAdmin()
+      );
+      // Only admins can delete users
+      allow delete: if isAdmin();
+
+      // Field-level security: phone verification
+      match /sensitive/{field} {
+        allow read, write: if false; // Reserved for future field-level encryption
+      }
+    }
+
+    // =============================================
+    // Ring 2: Load-Shedding Schedules
+    // =============================================
+    match /loadsheddingSchedules/{scheduleId} {
+      // All authenticated users can read schedules
+      allow read: if isAuthenticated();
+      // Admins and field officers can create
+      allow create: if isFieldOfficer();
+      // Admins can update; validate source field
+      allow update: if isAdmin();
+      // Only admins can delete
+      allow delete: if isAdmin();
+    }
+
+    // =============================================
+    // Ring 3: Solar Installers
+    // =============================================
+    match /solarInstallers/{installerId} {
+      // All authenticated users can read
+      allow read: if isAuthenticated();
+      // Only admins can create/update/delete
+      allow create: if isAdmin();
+      allow update: if isAdmin();
+      allow delete: if isAdmin();
+    }
+
+    // =============================================
+    // Ring 4: Critical Facilities
+    // =============================================
+    match /criticalFacilities/{facilityId} {
+      // All authenticated users can read
+      allow read: if isAuthenticated();
+      // Field officers and admins can create/update
+      allow create: if isFieldOfficer();
+      allow update: if isFieldOfficer();
+      // Only admins can delete
+      allow delete: if isAdmin();
+    }
+
+    // =============================================
+    // Ring 5: Facility Status Logs (Append-only audit)
+    // =============================================
+    match /facilityStatusLogs/{logId} {
+      // All authenticated users can read logs
+      allow read: if isAuthenticated();
+      // Field officers and admins can create logs
+      allow create: if isFieldOfficer();
+      // Logs are append-only - never update or delete
+      allow update: if false;
+      allow delete: if false;
+    }
+
+    // =============================================
+    // Ring 6: Alerts
+    // =============================================
+    match /alerts/{alertId} {
+      // Users can read their own alerts; admins can read all
+      allow read: if isAuthenticated() && (
+        request.auth.uid == resource.data.userId
+        || isAdmin()
+      );
+      // System functions create alerts via admin SDK
+      allow create: if isAuthenticated();
+      // Users can update their own alerts (e.g., mark read);
+      // must not change userId or type
+      allow update: if isAuthenticated() && (
+        (
+          request.auth.uid == resource.data.userId
+          && request.resource.data.userId == resource.data.userId
+          && request.resource.data.type == resource.data.type
+        )
+        || isAdmin()
+      );
+      allow delete: if isAdmin();
+    }
+
+    // =============================================
+    // Ring 7: Solar Quotes
+    // =============================================
+    match /solarQuotes/{quoteId} {
+      allow read: if isAuthenticated() && (
+        request.auth.uid == resource.data.userId
+        || request.auth.uid == resource.data.installerId
+        || isAdmin()
+      );
+      allow create: if isAuthenticated();
+      allow update: if isAdmin();
+      allow delete: if isAdmin();
+    }
+
+    // =============================================
+    // Deny all other collections by default
+    // =============================================
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

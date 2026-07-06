@@ -1,0 +1,40 @@
+version: "3.9"
+
+services:
+  dashboard:
+    build:
+      context: ./admin-dashboard
+      args:
+        - VITE_FIREBASE_API_KEY
+        - VITE_FIREBASE_AUTH_DOMAIN
+        - VITE_FIREBASE_PROJECT_ID
+        - VITE_FIREBASE_STORAGE_BUCKET
+        - VITE_FIREBASE_MESSAGING_SENDER_ID
+        - VITE_FIREBASE_APP_ID
+    ports:
+      - "3000:80"
+    depends_on:
+      - firebase-emulator
+    environment:
+      - VITE_FIREBASE_API_KEY=${VITE_FIREBASE_API_KEY}
+      - VITE_FIREBASE_AUTH_DOMAIN=${VITE_FIREBASE_AUTH_DOMAIN}
+      - VITE_FIREBASE_PROJECT_ID=${VITE_FIREBASE_PROJECT_ID}
+      - VITE_FIREBASE_STORAGE_BUCKET=${VITE_FIREBASE_STORAGE_BUCKET}
+      - VITE_FIREBASE_MESSAGING_SENDER_ID=${VITE_FIREBASE_MESSAGING_SENDER_ID}
+      - VITE_FIREBASE_APP_ID=${VITE_FIREBASE_APP_ID}
+
+  firebase-emulator:
+    image: firebaseemulator
+    build:
+      context: ./backend
+    ports:
+      - "9099:9099"
+      - "8080:8080"
+      - "5001:5001"
+      - "4000:4000"
+    volumes:
+      - ./backend/functions/src:/app/functions/src
+      - ./backend/functions/lib:/app/functions/lib
+      - ./backend/firebase.json:/app/firebase.json
+      - ./backend/firestore.rules:/app/firestore.rules
+      - ./backend/firestore.indexes.json:/app/firestore.indexes.json

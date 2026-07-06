@@ -1,0 +1,64 @@
+node_modules/
+.env
+.env.local
+.env.production
+.env.development
+*.env
+
+# Build outputs
+build/
+dist/
+out/
+.next/
+*.next/
+
+# Flutter
+sadc_renewbridge/build/
+sadc_renewbridge/.dart_tool/
+sadc_renewbridge/.packages
+sadc_renewbridge/.pub/
+sadc_renewbridge/pubspec.lock
+sadc_renewbridge/android/.gradle/
+sadc_renewbridge/ios/Pods/
+sadc_renewbridge/ios/.symlinks/
+sadc_renewbridge/android/local.properties
+sadc_renewbridge/android/key.properties
+sadc_renewbridge/.flutter-plugins
+sadc_renewbridge/.flutter-plugins-dependencies
+
+# Firebase
+.firebase/
+*.firebase*
+firebase-debug.log
+ui-debug.log
+
+# IDE
+.vscode/settings.json
+.vscode/launch.json
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+npm-debug.log*
+
+# Coverage
+coverage/
+*.lcov
+
+# Docker
+.docker/
+
+# Firebase Functions
+backend/functions/node_modules/
+
+# Admin dashboard
+admin-dashboard/node_modules/
+admin-dashboard/.next/

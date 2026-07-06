@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base href="$FLUTTER_BASE_HREF">
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="SADC RenewBridge — Regional Energy Resilience Platform. 6th Pillar of the Zimbabwe Digital Trust Ecosystem.">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="SADC RenewBridge">
+  <meta name="theme-color" content="#050B14">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <link rel="icon" type="image/png" href="favicon.png"/>
+  <title>SADC RenewBridge — Regional Energy Resilience</title>
+  <link rel="manifest" href="manifest.json">
+  <script src="https://maps.googleapis.com/maps/api/js?key="></script>
+</head>
+<body style="background-color: #050B14; margin: 0;">
+  <div id="loading" style="display: flex; flex-direction: column; justify-content: center; align-items: center; height: 100vh; color: white; font-family: Outfit, sans-serif;">
+    <style>
+      .loader-logo { width: 60px; height: 60px; border-radius: 18px; background: linear-gradient(135deg, #00FF88, #00E5FF); display: flex; align-items: center; justify-content: center; margin-bottom: 24px; box-shadow: 0 0 40px rgba(0,255,136,0.3); }
+      .loader-logo span { font-size: 32px; color: #050B14; font-weight: bold; }
+      .loader-bar { width: 200px; height: 3px; background: rgba(255,255,255,0.06); border-radius: 4px; overflow: hidden; margin-top: 16px; }
+      .loader-bar-inner { height: 100%; width: 30%; background: linear-gradient(90deg, #00FF88, #00E5FF); border-radius: 4px; animation: load 1.5s ease infinite; }
+      @keyframes load { 0% { transform: translateX(-100%); } 100% { transform: translateX(400%); } }
+      .loader-title { font-size: 20px; font-weight: 700; letter-spacing: 1px; background: linear-gradient(135deg, #00FF88, #00E5FF); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+      .loader-sub { font-size: 12px; color: #62748C; margin-top: 8px; letter-spacing: 3px; text-transform: uppercase; }
+    </style>
+    <div class="loader-logo"><span>⚡</span></div>
+    <div class="loader-title">SADC RenewBridge</div>
+    <div class="loader-sub">Regional Energy Resilience Platform</div>
+    <div class="loader-bar"><div class="loader-bar-inner"></div></div>
+  </div>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>

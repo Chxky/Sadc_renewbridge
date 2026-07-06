@@ -1,0 +1,14 @@
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/backend/functions"
+    schedule:
+      interval: "weekly"
+  - package-ecosystem: "npm"
+    directory: "/admin-dashboard"
+    schedule:
+      interval: "weekly"
+  - package-ecosystem: "pub"
+    directory: "/sadc_renewbridge"
+    schedule:
+      interval: "weekly"
